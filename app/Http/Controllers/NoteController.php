@@ -66,10 +66,14 @@ class NoteController extends Controller
         ]);
 
         $imagePath = null;
-        // Nếu người dùng có chọn ảnh
+        // NẾU CÓ ẢNH -> LƯU THẲNG RA PUBLIC
         if ($request->hasFile('image')) {
-            // Lưu ảnh vào thư mục 'notes' ở public storage
-            $imagePath = $request->file('image')->store('notes', 'public');
+            $file = $request->file('image');
+            // Tạo tên file không bị trùng
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            // Đưa thẳng vào public/uploads
+            $file->move(public_path('uploads'), $filename);
+            $imagePath = 'uploads/' . $filename;
         }
 
         $note = Note::create([
@@ -159,9 +163,10 @@ class NoteController extends Controller
         // 4. Xử lý upload NHIỀU ảnh
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('notes', 'public');
-                // Lưu từng tấm ảnh vào bảng note_images
-                $note->images()->create(['image_path' => $path]);
+                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('uploads'), $filename);
+                // Lưu vào database
+                $note->images()->create(['image_path' => 'uploads/' . $filename]);
             }
         }
 
@@ -221,10 +226,12 @@ class NoteController extends Controller
         if ($image->note->user_id !== Auth::id()) {
             return response()->json(['success' => false], 403);
         }
-
-        // 1. Xóa file vật lý trong ổ cứng máy chủ
+        
         if ($image->image_path) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($image->image_path);
+            $fullPath = public_path($image->image_path);
+            if (file_exists($fullPath)) {
+                unlink($fullPath);
+            }
         }
 
         // 2. Xóa dữ liệu trong Database

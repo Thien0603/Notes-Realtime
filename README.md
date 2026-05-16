@@ -1,59 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Real-Time Collaborative Workspace: TDTU Notes
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Overview
+This project is a **Real-Time Collaborative Document Editor** developed as a midterm assignment for the **Web Programming & Applications** course at Ton Duc Thang University. The system leverages **Event-Driven Architecture (EDA)** to allow multiple users to edit notes simultaneously with instant synchronization.
 
-## About Laravel
+## Authors
+- **Pham Duc Thien** - Student ID: 521H0158
+- **Hoang Le Minh Nhat** - Student ID: 523H0064
+- **Supervision Lecturer:** Dr. Le Van Vang
+- **Group:** Đề tài 4 - N07-T01
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Technical Stack
+- **Backend:** Laravel 11 (PHP)
+- **Real-Time Engine:** Node.js & Socket.io
+- **Database:** MySQL
+- **Frontend:** Bootstrap 5, Summernote Lite (Rich Text Editor), JavaScript
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Core Features
+- **Instant Synchronization:** Real-time text updates between clients using WebSockets.
+- **Room Management:** Isolated sessions for different documents to ensure data integrity.
+- **Presence Awareness:** Real-time notifications of users joining or leaving a session.
+- **Enhanced UI:** Fully responsive design with an integrated Dark Mode for the rich-text editor.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Local Installation & Setup Instructions
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Prerequisites
+Ensure you have the following software installed on your machine:
+- PHP >= 8.2 & Composer
+- Node.js & NPM
+- MySQL Server (via XAMPP, Laragon, or similar)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Web Server Setup (Laravel)
 
-## Laravel Sponsors
+**Step 1: Open Terminal**
+Navigate to the project root directory in your terminal.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Step 2: Install PHP dependencies**
+Run the following command to install required Laravel packages:
+```bash
+composer install
 
-### Premium Partners
+Step 3: Configure Environment Variables
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Duplicate the .env.example file and rename it to .env.
 
-## Contributing
+Open the new .env file and update your database credentials (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Step 4: Generate Application Key
 
-## Code of Conduct
+Bash
+php artisan key:generate
+Step 5: Run Database Migrations
+Create tables and insert initial fake data by running:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Bash
+php artisan migrate --seed
+Step 6: Create Storage Link
 
-## Security Vulnerabilities
+Bash
+php artisan storage:link
+Step 7: Start the Laravel Server
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Bash
+php artisan serve
+3. Socket Server Setup (Node.js)
+Step 1: Navigate to Socket Directory
+Open a new terminal window and navigate to the socket server folder:
 
-## License
+Bash
+cd socket-server
+Step 2: Install Node Dependencies
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+npm install
+Step 3: Start the Socket Server
+
+Bash
+node server.js
+
+Testing CredentialsTo verify the collaborative features, please use the following pre-seeded
+Email: thien632003@gmail.com
+Password: Thien0603*
+
+For the best demonstration, log in using two different browser instances (e.g., Chrome and Edge) to observe the immediate synchronization.
+
+Website_Deloy (Live): http://ghichucuatoi.gt.tc/public/
+GitHub: Link Web chính (Laravel): https://github.com/Thien0603/Notes-Realtime
+        Link Server Socket (Node.js): https://github.com/Thien0603/Socket-Server
+Video_demo: https://drive.google.com/drive/folders/13JT4-NX9Rq_yzH3J2LJXXOsDmh9G6SJq?usp=sharing

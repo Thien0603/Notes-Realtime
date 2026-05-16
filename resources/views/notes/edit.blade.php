@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-@section('content')
 <style>
     /* Khi web bật Dark Mode, nhuộm đen Summernote */
     [data-bs-theme="dark"] .note-editor.note-frame {
@@ -89,7 +88,7 @@
                             @foreach($note->images as $img)
                                 <div class="col-4 col-md-3 position-relative" id="img-container-{{ $img->id }}">
                                     
-                                    <img src="{{ asset('storage/' . $img->image_path) }}" 
+                                    <img src="{{ asset($img->image_path) }}" 
                                         class="img-thumbnail w-100 shadow-sm" 
                                         style="height: 100px; object-fit: cover; cursor: zoom-in;"
                                         data-bs-toggle="modal" data-bs-target="#imageModal"
@@ -297,12 +296,17 @@
     // ==========================================
     // PHẦN 2: REALTIME SOCKET.IO (CHIA SẺ)
     // ==========================================
-    const socket = io('http://localhost:3000');
+    // LƯU Ý: Hiện tại đang để localhost:3000 để bạn test dưới máy mượt mà.
+    // Khi chuẩn bị đẩy lên nộp bài, hãy đổi thành: https://socket-server-i95i.onrender.com
+    const socket = io("https://socket-server-i95i.onrender.com");
     socket.emit('join-note', noteId);
 
     // ==========================================
     // PHẦN 3: KHỞI TẠO TRÌNH SOẠN THẢO SUMMERNOTE
     // ==========================================
+    let isComposing = false; 
+    let isFocused = false;
+
     $(document).ready(function() {
         $('#noteContent').summernote({
             placeholder: 'Bắt đầu viết những ý tưởng tuyệt vời của bạn...',
@@ -316,6 +320,17 @@
                 ['view', ['fullscreen', 'codeview']]
             ],
             callbacks: {
+                onInit: function() {
+                    const editable = $(this).next().find('.note-editable');
+                    
+                    // Bắt sự kiện bộ gõ tiếng Việt để không bị văng chữ
+                    editable.on('compositionstart', () => { isComposing = true; });
+                    editable.on('compositionend', () => { isComposing = false; });
+                    
+                    // Bắt sự kiện người dùng đang click vào khung để gõ
+                    editable.on('focus', () => { isFocused = true; });
+                    editable.on('blur', () => { isFocused = false; });
+                },
                 onChange: function(contents, $editable) {
                     // Cập nhật giá trị vào form để auto-save lấy được dữ liệu chuẩn
                     document.getElementById('noteContent').value = contents;
@@ -333,10 +348,45 @@
         });
 
         socket.on('note-updated', (newContent) => {
+            // LÁ CHẮN: Nếu người dùng đang gõ dở hoặc đang đặt chuột vào khung, KHÔNG load đè
+            if (isComposing || isFocused) {
+                return;
+            }
+
             if (newContent !== $('#noteContent').summernote('code')) {
                 $('#noteContent').summernote('code', newContent);
             }
         });
+
+        // ==========================================
+        // THÊM MỚI BƯỚC 3: XỬ LÝ ẢNH REAL-TIME Ở ĐÂY
+        // ==========================================
+        
+        // Bắt sự kiện: CÓ NGƯỜI VỪA XÓA ẢNH
+        socket.on('image-deleted', (deletedImageId) => {
+            const container = document.getElementById('img-container-' + deletedImageId);
+            if (container) {
+                container.style.transition = "opacity 0.5s ease";
+                container.style.opacity = "0";
+                setTimeout(() => container.remove(), 500); 
+            }
+        });
+
+        // Bắt sự kiện: CÓ NGƯỜI VỪA THÊM ẢNH MỚI
+        socket.on('images-updated', () => {
+            // Tải ngầm trang web hiện tại để lấy khung ảnh mới
+            fetch(window.location.href)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newImagesArea = doc.getElementById('existing-images').innerHTML;
+                
+                // Cập nhật nguyên khu vực ảnh
+                document.getElementById('existing-images').innerHTML = newImagesArea;
+            });
+        });
+        // ==========================================
         
         form.querySelector('input[name="title"]').addEventListener('input', () => {
             saveStatus.innerHTML = '<span class="text-muted">Đang chờ gõ xong...</span>';
@@ -390,9 +440,12 @@
                 localStorage.removeItem(localKey);
                 const imgInput = document.getElementById('imageInput');
                 if (imgInput.files.length > 0) {
+                    // THÊM DÒNG NÀY: Báo cho các máy khác biết có ảnh mới
+                    socket.emit('update-images', { dataNoteId: noteId });
+
                     imgInput.value = ''; 
                     saveStatus.innerHTML = '<span class="text-success"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải lại ảnh...</span>';
-                    location.reload(); 
+                    location.reload(); // Máy người gửi vẫn F5 để tải ảnh gốc
                 }
             }
         })
@@ -433,6 +486,8 @@
                 const container = document.getElementById('img-container-' + imageId);
                 if (container) container.remove();
                 saveStatus.innerHTML = '<span class="text-danger fw-bold"><i class="fa-solid fa-trash-can"></i> Đã xóa 1 ảnh!</span>';
+
+                socket.emit('delete-image', { dataNoteId: noteId, imageId: imageId });
             }
         })
         .catch(error => {

@@ -122,7 +122,7 @@
 
                             @if($note->images->count() > 0)
                                 <div class="text-center mb-3 position-relative">
-                                    <img src="{{ asset('storage/' . $note->images->first()->image_path) }}" class="img-fluid rounded shadow-sm" style="height: 180px; width: 100%; object-fit: cover;">
+                                    <img src="{{ asset($note->images->first()->image_path) }}" class="img-fluid rounded shadow-sm" style="height: 180px; width: 100%; object-fit: cover;">
                                     @if($note->images->count() > 1)
                                         <span class="badge bg-dark position-absolute bottom-0 end-0 m-2 opacity-75 shadow"><i class="fa-regular fa-images"></i> +{{ $note->images->count() - 1 }}</span>
                                     @endif
