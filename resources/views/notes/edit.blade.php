@@ -2,6 +2,20 @@
 
 @section('content')
 <style>
+    /* --- BẢO VỆ BẢNG MÀU SUMMERNOTE KHỎI DARK MODE --- */
+    [data-bs-theme="dark"] .note-editor .note-color-palette .note-color-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+    [data-bs-theme="dark"] .note-dropdown-menu.dropdown-menu {
+        background-color: #2b2b2b !important; /* Đổi màu nền popup thành xám đen */
+        border: 1px solid #444;
+    }
+    [data-bs-theme="dark"] .note-editor .note-dropdown-menu .dropdown-item {
+        color: #fff !important; /* Đổi chữ trong popup thành màu trắng */
+    }
+    [data-bs-theme="dark"] .note-editor .note-dropdown-menu .dropdown-item:hover {
+        background-color: #3b3b3b !important;
+    }
     /* Khi web bật Dark Mode, nhuộm đen Summernote */
     [data-bs-theme="dark"] .note-editor.note-frame {
         border-color: #495057 !important; 

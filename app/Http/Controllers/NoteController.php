@@ -173,11 +173,14 @@ class NoteController extends Controller
         // 5. Cập nhật tất cả vào Database
         $note->update($updateData);
 
-        // Đồng bộ hóa các nhãn (xóa cái cũ bị bỏ chọn, thêm cái mới)
-        if ($request->has('labels')) {
-            $note->labels()->sync($request->labels);
-        } else {
-            $note->labels()->detach();
+        // ĐÃ SỬA: Chỉ "Chủ sở hữu" (Owner) mới được quyền sửa Nhãn. 
+        // Tài khoản được chia sẻ (Editor) không được chạm vào Nhãn của người khác.
+        if ($isOwner) {
+            if ($request->has('labels')) {
+                $note->labels()->sync($request->labels);
+            } else {
+                $note->labels()->detach();
+            }
         }
 
         // --- NẾU LÀ YÊU CẦU TỪ JAVASCRIPT (AUTO-SAVE), TRẢ VỀ KẾT QUẢ NGẦM ---
