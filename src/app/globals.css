@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans-stack);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono-stack);
+  }
+}
+
+/* Subtle Desk Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* ============================================================================
+ * Quiet Study Desk Prose & Tiptap Editor Styling
+ * (CSS thuần theo token DESIGN.md; tuân thủ chuẩn max-width: 70ch)
+ * ========================================================================== */
+.prose-desk,
+.ProseMirror {
+  max-width: var(--prose-max-width);
+  font-family: var(--prose-font-family);
+  font-size: var(--prose-font-size);
+  line-height: var(--prose-line-height);
+  color: var(--color-ink-primary);
+  outline: none;
+  word-wrap: break-word;
+}
+
+.prose-desk > * + *,
+.ProseMirror > * + * {
+  margin-top: 0.75em;
+}
+
+.prose-desk h1,
+.ProseMirror h1 {
+  font-family: var(--font-sans-stack);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: var(--color-ink-primary);
+}
+
+.prose-desk h2,
+.ProseMirror h2 {
+  font-family: var(--font-sans-stack);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+  color: var(--color-ink-primary);
+}
+
+.prose-desk h3,
+.ProseMirror h3 {
+  font-family: var(--font-sans-stack);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-top: 1.2em;
+  margin-bottom: 0.35em;
+  color: var(--color-ink-primary);
+}
+
+.prose-desk p,
+.ProseMirror p {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose-desk a,
+.ProseMirror a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose-desk a:hover,
+.ProseMirror a:hover {
+  color: var(--color-primary-hover);
+}
+
+.prose-desk ul,
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+}
+
+.prose-desk ol,
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+}
+
+.prose-desk li + li,
+.ProseMirror li + li {
+  margin-top: 0.25em;
+}
+
+/* Task List (Checklist) */
+.prose-desk ul[data-type="taskList"],
+.ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose-desk ul[data-type="taskList"] li,
+.ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.prose-desk ul[data-type="taskList"] li > label,
+.ProseMirror ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.25em;
+  user-select: none;
+}
+
+.prose-desk ul[data-type="taskList"] li > label input[type="checkbox"],
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-primary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.prose-desk ul[data-type="taskList"] li > div,
+.ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+
+.prose-desk ul[data-type="taskList"] li[data-checked="true"] > div,
+.ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+
+/* Blockquote & Callout */
+.prose-desk blockquote,
+.ProseMirror blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding: 0.35rem 1rem;
+  margin: 1rem 0;
+  background-color: var(--color-primary-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--color-ink-secondary);
+}
+
+/* Inline Code & Fenced Code Blocks */
+.prose-desk code,
+.ProseMirror code {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875em;
+  background-color: var(--color-rail);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0.12em 0.36em;
+  color: var(--color-ink-primary);
+}
+
+.prose-desk pre,
+.ProseMirror pre {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  background-color: var(--color-rail);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.prose-desk pre code,
+.ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Highlight */
+.prose-desk mark,
+.ProseMirror mark {
+  background-color: var(--tag-amber-bg);
+  color: var(--color-ink-primary);
+  border-radius: 2px;
+  padding: 0.05em 0.2em;
+}
+
+/* Horizontal Rule */
+.prose-desk hr,
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0;
+}
+
+/* Tables */
+.prose-desk table,
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+  table-layout: fixed;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.prose-desk th,
+.prose-desk td,
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+  min-width: 80px;
+}
+
+.prose-desk th,
+.ProseMirror th {
+  background-color: var(--color-rail);
+  font-weight: 600;
+  font-size: 0.875em;
+}
+
+/* Images inside Prose */
+.prose-desk img,
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin: 1rem 0;
+}
+
+/* Tiptap Empty Placeholder */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--color-ink-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Animations (120ms - 200ms Quiet Desk) */
+@keyframes desk-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes desk-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes desk-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes desk-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes desk-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-desk-fade {
+  animation: desk-fade-in var(--motion-fast) var(--ease-desk) forwards;
+}
+
+.animate-desk-scale {
+  animation: desk-scale-in var(--motion-normal) var(--ease-desk) forwards;
+}
+
+.animate-desk-drawer-right {
+  animation: desk-slide-in-right var(--motion-slow) var(--ease-desk) forwards;
+}
+
+.animate-desk-drawer-left {
+  animation: desk-slide-in-left var(--motion-slow) var(--ease-desk) forwards;
+}
+
+.animate-desk-skeleton {
+  animation: desk-pulse 1.5s var(--ease-desk) infinite;
+}
+
+/* Yjs Collaboration Caret */
+.ProseMirror .collaboration-carets__caret {
+  border-left: 2px solid;
+  border-right: 0;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.ProseMirror .collaboration-carets__label {
+  border-radius: 4px 4px 4px 0;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 6px;
+  position: absolute;
+  top: -1.35em;
+  left: -1px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+@media print {
+  .tdtu-no-print {
+    display: none;
+  }
+
+  .tdtu-print-surface {
+    max-width: 100%;
+    padding: 0;
+  }
+}

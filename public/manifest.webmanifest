@@ -1,0 +1,13 @@
+{
+  "name": "QuietDesk",
+  "short_name": "QuietDesk",
+  "description": "Không gian ghi chú cá nhân và cộng tác thời gian thực chuẩn CRDT, hỗ trợ Offline-First và bảo mật đa lớp.",
+  "start_url": "/notes",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2554C7",
+  "background_color": "#FAF9F6",
+  "lang": "vi",
+  "categories": ["productivity", "business", "utilities"]
+}
