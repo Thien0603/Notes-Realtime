@@ -1,0 +1,248 @@
+/* ============================================================================
+ * QuietDesk — Design Tokens ("The Quiet Study Desk")
+ * Tham chiếu: DESIGN.md
+ * ========================================================================== */
+
+:root {
+  /* Primary Accent — Cobalt Ink */
+  --color-primary: #2554c7;
+  --color-primary-hover: #1d44a5;
+  --color-primary-soft: #eaf0fc;
+
+  /* Neutral Surfaces (Light Mode) */
+  --color-canvas: #faf9f6;
+  --color-rail: #f2f0eb;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+
+  /* Ink & Borders (Light Mode) */
+  --color-ink-primary: #18181b;
+  --color-ink-secondary: #52525b;
+  --color-ink-muted: #71717a;
+  --color-border: #e4e2dc;
+
+  /* Semantic Status (Light Mode) */
+  --color-synced: #15803d;
+  --color-synced-soft: rgba(21, 128, 61, 0.1);
+  --color-offline: #b45309;
+  --color-offline-soft: rgba(180, 83, 9, 0.12);
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: rgba(185, 28, 28, 0.1);
+
+  /* Focus & Overlays */
+  --color-focus-halo: rgba(37, 84, 199, 0.16);
+  --color-backdrop: rgba(24, 24, 27, 0.25);
+
+  /* 6 Muted Tag Color Pairs (Verified WCAG AA Light) */
+  --tag-cobalt-bg: #eaf0fc;
+  --tag-cobalt-text: #1e44a3;
+  --tag-cobalt-dot: #2554c7;
+
+  --tag-sage-bg: #e8f3ec;
+  --tag-sage-text: #145e34;
+  --tag-sage-dot: #15803d;
+
+  --tag-amber-bg: #fef3dc;
+  --tag-amber-text: #92400e;
+  --tag-amber-dot: #b45309;
+
+  --tag-rose-bg: #fceaea;
+  --tag-rose-text: #9f1239;
+  --tag-rose-dot: #be123c;
+
+  --tag-plum-bg: #f3ecfa;
+  --tag-plum-text: #6b21a8;
+  --tag-plum-dot: #7e22ce;
+
+  --tag-slate-bg: #efefed;
+  --tag-slate-text: #3f3f46;
+  --tag-slate-dot: #52525b;
+
+  /* Typography Stacks & Dynamic Preferences */
+  --font-sans-stack: var(--font-sans), "Be Vietnam Pro", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --font-serif-stack: var(--font-serif), "Literata", Georgia, serif;
+  --font-mono-stack: var(--font-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, monospace;
+
+  --prose-font-family: var(--font-sans-stack);
+  --prose-font-size: 1rem;
+  --prose-line-height: 1.65;
+  --prose-max-width: 70ch;
+
+  /* Spacing Scale (4px Base Grid) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --header-height: 48px;
+
+  /* Elevation & Depth */
+  --shadow-none: none;
+  --shadow-card-hover: 0 6px 20px rgba(24, 24, 27, 0.06);
+  --shadow-overlay: 0 10px 30px rgba(24, 24, 27, 0.1),
+    0 1px 3px rgba(24, 24, 27, 0.06);
+  --shadow-command: 0 24px 64px rgba(24, 24, 27, 0.18);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-normal: 150ms;
+  --motion-slow: 200ms;
+  --ease-desk: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  /* Primary Accent — Cobalt Ink Dark */
+  --color-primary: #5b87f7;
+  --color-primary-hover: #4774e8;
+  --color-primary-soft: rgba(91, 135, 247, 0.14);
+
+  /* Neutral Surfaces (Dark Mode — No Pure Black) */
+  --color-canvas: #16181d;
+  --color-rail: #111315;
+  --color-surface: #1e2128;
+  --color-surface-elevated: #252932;
+
+  /* Ink & Borders (Dark Mode) */
+  --color-ink-primary: #eceef2;
+  --color-ink-secondary: #9aa1ae;
+  --color-ink-muted: #6f7785;
+  --color-border: #2a2e37;
+
+  /* Semantic Status (Dark Mode) */
+  --color-synced: #34d399;
+  --color-synced-soft: rgba(52, 211, 153, 0.14);
+  --color-offline: #fbbf24;
+  --color-offline-soft: rgba(251, 191, 36, 0.14);
+  --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+
+  /* Focus & Overlays */
+  --color-focus-halo: rgba(91, 135, 247, 0.24);
+  --color-backdrop: rgba(17, 19, 21, 0.56);
+
+  /* 6 Muted Tag Color Pairs (Verified WCAG AA Dark) */
+  --tag-cobalt-bg: rgba(91, 135, 247, 0.16);
+  --tag-cobalt-text: #93b4fa;
+  --tag-cobalt-dot: #5b87f7;
+
+  --tag-sage-bg: rgba(52, 211, 153, 0.15);
+  --tag-sage-text: #6ee7b7;
+  --tag-sage-dot: #34d399;
+
+  --tag-amber-bg: rgba(251, 191, 36, 0.15);
+  --tag-amber-text: #fcd34d;
+  --tag-amber-dot: #fbbf24;
+
+  --tag-rose-bg: rgba(251, 113, 133, 0.16);
+  --tag-rose-text: #fda4af;
+  --tag-rose-dot: #fb7185;
+
+  --tag-plum-bg: rgba(192, 132, 252, 0.16);
+  --tag-plum-text: #d8b4fe;
+  --tag-plum-dot: #c084fc;
+
+  --tag-slate-bg: rgba(154, 161, 174, 0.16);
+  --tag-slate-text: #cbd5e1;
+  --tag-slate-dot: #9aa1ae;
+
+  /* Elevation & Depth (Dark Mode) */
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-command: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+/* Reading Density & Font Preferences */
+html[data-font-size="small"] {
+  --prose-font-size: 0.875rem;
+}
+
+html[data-font-size="normal"] {
+  --prose-font-size: 1rem;
+}
+
+html[data-font-size="large"] {
+  --prose-font-size: 1.125rem;
+}
+
+html[data-reading-font="sans"] {
+  --prose-font-family: var(--font-sans-stack);
+  --prose-line-height: 1.65;
+}
+
+html[data-reading-font="serif"] {
+  --prose-font-family: var(--font-serif-stack);
+  --prose-line-height: 1.72;
+}
+
+/* ============================================================================
+ * Print Stylesheet (Xuất PDF sạch)
+ * ========================================================================== */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  :root,
+  .dark {
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-rail: #ffffff;
+    --color-ink-primary: #18181b;
+    --color-ink-secondary: #3f3f46;
+    --color-ink-muted: #52525b;
+    --color-border: #d4d4d8;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #18181b;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  .no-print,
+  aside[data-sidebar-rail="true"],
+  header[data-mobile-topbar="true"],
+  [data-editor-toolbar="true"],
+  [role="dialog"] {
+    display: none;
+  }
+
+  main,
+  .prose-desk,
+  .ProseMirror {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  pre,
+  blockquote,
+  table,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #18181b;
+    text-decoration: underline;
+  }
+}
